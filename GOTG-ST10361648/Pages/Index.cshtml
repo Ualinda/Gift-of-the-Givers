@@ -1,0 +1,52 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Welcome to GOTG";
+}
+
+<div class="text-center mt-5">
+    <h1 class="display-4">Welcome to GOTG</h1>
+    <p class="lead">Helping communities through donations and volunteering.</p>
+</div>
+
+<div class="row mt-5 justify-content-center">
+    <div class="col-md-3 mb-3">
+        <div class="card h-100 text-center shadow-sm">
+            <div class="card-body d-flex flex-column">
+                <h5 class="card-title">Register</h5>
+                <p class="card-text">Create an account to participate as a donor or volunteer.</p>
+                <a class="btn btn-success mt-auto" asp-page="/Auth/Register">Register</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+        <div class="card h-100 text-center shadow-sm">
+            <div class="card-body d-flex flex-column">
+                <h5 class="card-title">Login</h5>
+                <p class="card-text">Already have an account? Login to access your dashboard.</p>
+                <a class="btn btn-primary mt-auto" asp-page="/Auth/Login">Login</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+        <div class="card h-100 text-center shadow-sm">
+            <div class="card-body d-flex flex-column">
+                <h5 class="card-title">Donate</h5>
+                <p class="card-text">Support ongoing projects with monetary or item donations.</p>
+                <a class="btn btn-warning mt-auto" asp-page="/Donations/Create">Donate</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+        <div class="card h-100 text-center shadow-sm">
+            <div class="card-body d-flex flex-column">
+                <h5 class="card-title">Report Incident</h5>
+                <p class="card-text">Report a disaster or emergency in your area.</p>
+                <a class="btn btn-danger mt-auto" asp-page="/Incidents/Create">Report Incident</a>
+            </div>
+        </div>
+    </div>
+</div>

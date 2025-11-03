@@ -1,0 +1,55 @@
+﻿@page
+@model GOTG_ST10361648.Pages.Donations.CreateModel
+@{
+    ViewData["Title"] = "Make a Donation";
+}
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<div class="container py-4">
+    <h2 class="mb-4 text-success">Make a Donation</h2>
+
+    @if (!string.IsNullOrEmpty(Model.SuccessMessage))
+    {
+        <div class="alert alert-success">@Model.SuccessMessage</div>
+    }
+
+    @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+    {
+        <div class="alert alert-danger">@Model.ErrorMessage</div>
+    }
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <form method="post">
+                <div class="mb-3">
+                    <label class="form-label">Project <span class="text-danger">*</span></label>
+                    <select class="form-select" asp-for="Donation.ProjectID" required>
+                        <option value="">-- Select Project --</option>
+                        @foreach (var project in Model.Projects)
+                        {
+                            <option value="@project.ProjectID">@project.ProjectName (@project.Location)</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Cash Amount (optional)</label>
+                    <input class="form-control" type="number" step="0.01" asp-for="Donation.Amount" placeholder="e.g. 100.00" />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Item Donation (optional)</label>
+                    <input class="form-control" type="text" asp-for="Donation.Item" placeholder="e.g. 10 blankets" />
+                </div>
+
+                <button type="submit" class="btn btn-success">Donate</button>
+                <a asp-page="/Index" class="btn btn-secondary ms-2">Back to Home</a>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+}
